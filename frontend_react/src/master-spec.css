@@ -1,0 +1,2144 @@
+/* 
+  VIGIL-FLOOD - MASTER UI/UX SPECIFICATION STYLES
+  Version: 3.0 (Production)
+  These styles override previous implementations to enforce the 20+ years senior UI/UX spec.
+*/
+
+/* --- 1. GLOBAL ATMOSPHERE & CANVAS --- */
+body {
+  background-color: var(--canvas-deep, #070a13);
+  color: var(--text-primary, #f8fafc);
+  font-family: var(--font-ui, 'Inter', 'Outfit', -apple-system, sans-serif);
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  /* Cybernetic cyan accent grid */
+}
+
+/* --- 2. TYPOGRAPHY: TABULAR NUMS & FONTS --- */
+.telemetry-value,
+.live-number,
+.village-card .risk-score,
+.sensor-item .value,
+.lead-time-box .time {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-variant-numeric: tabular-nums;
+  /* Prevents layout shifting during live updates */
+  font-weight: 700;
+}
+
+.hero-metric {
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.micro-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* --- 3. TOP NAVBAR (MISSION COMMAND HUD) --- */
+.navbar {
+  height: 52px;
+  background: var(--surface-primary, rgba(15, 23, 42, 0.94));
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle, rgba(51, 65, 85, 0.6));
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.navbar .brand-title {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.navbar .brand-tagline {
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+  /* Fix inheritance from parent gradient */
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* --- 4. DASHBOARD LAYOUT & PANELS --- */
+.dashboard-container {
+  display: grid;
+  /* Left Panel (340px) + Map (1fr) + Right Drawer (420px) */
+  grid-template-columns: 340px 1fr 420px;
+  gap: 16px;
+  padding: 16px;
+  height: calc(100vh - 52px);
+  box-sizing: border-box;
+}
+
+.dashboard-container.telemetry-collapsed {
+  grid-template-columns: 340px 1fr;
+}
+
+.panel,
+.village-panel,
+.deep-dive-panel {
+  background: var(--surface-primary, rgba(15, 23, 42, 0.94));
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle, rgba(51, 65, 85, 0.6));
+  border-radius: var(--radius-md, 10px);
+  box-shadow: var(--shadow-subtle, 0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: transform var(--duration-normal) var(--ease-snap);
+}
+
+/* --- 5. VILLAGE THREAT CARDS (Left Panel) --- */
+.village-card {
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3, 12px);
+  margin-bottom: var(--space-2, 8px);
+  transition: all var(--duration-fast, 0.22s) var(--ease-smooth);
+}
+
+.village-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated, 0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+.village-card.selected {
+  border-left: 4px solid var(--border-active);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.village-card.severity-critical:hover,
+.village-card.severity-critical.selected {
+  border-left-color: var(--risk-critical);
+  box-shadow: var(--shadow-glow-red);
+}
+
+/* Breathing Glow Animation for Critical State */
+@keyframes breathing-glow-red {
+  0% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+  }
+}
+
+.village-card.severity-critical {
+  animation: breathing-glow-red 3s infinite;
+}
+
+/* --- 6. UNIVERSAL SEARCH CONSOLE --- */
+.universal-search-container {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  transform: none;
+  width: 280px;
+  z-index: 800;
+  transition: width 0.3s var(--ease-smooth);
+}
+
+/* .universal-search-container:focus-within {
+  width: 520px;
+} */
+
+.search-input {
+  width: 100%;
+  background: var(--surface-overlay);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 12px 20px;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-ui);
+}
+
+/* --- 7. RIGHT DRAWER (XAI Engine) --- */
+.deep-dive-panel {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Evacuation Countdown Block */
+.evac-countdown-block {
+  text-align: center;
+  padding: 24px;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.evac-countdown-block .hero-metric {
+  color: var(--risk-critical);
+}
+
+/* TreeSHAP Bars */
+.xai-bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* --- 8. BOTTOM DOCK (Sandbox) --- */
+.simulation-dock {
+  position: fixed;
+  bottom: 0;
+  left: 340px;
+  /* Offset by left panel */
+  right: 420px;
+  /* Offset by right panel */
+  background: var(--surface-overlay);
+  backdrop-filter: blur(30px);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  z-index: 750;
+  transition: transform var(--duration-normal) var(--ease-snap);
+}
+
+.telemetry-collapsed .simulation-dock {
+  right: 16px;
+}
+
+/* Glassmorphic Sliders */
+.sim-slider-track {
+  background: linear-gradient(90deg, #38bdf8, #f59e0b, #ef4444);
+  height: 6px;
+  border-radius: 3px;
+}
+
+.sim-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+
+/* --- 9. XAI TREESHAP WATERFALL --- */
+.xai-waterfall-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.xai-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xai-bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.xai-driver-tag {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.xai-waterfall-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.xai-waterfall-centerline {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--border-subtle);
+  z-index: 2;
+}
+
+.xai-waterfall-fill {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  z-index: 1;
+}
+
+.xai-baseline-annotation {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 8px;
+}
+
+.xai-net-score-badge {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: var(--risk-critical);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+  box-shadow: var(--shadow-glow-red);
+}
+
+/* --- 10. MAP MARKERS: GEOMETRY & RADAR PING --- */
+.senior-leaflet-marker-anchor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.senior-hazard-pin-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-fast) var(--ease-spring);
+  z-index: 100;
+}
+
+.senior-hazard-pin-wrapper:hover {
+  transform: scale(1.22) translateY(-4px);
+  z-index: 999 !important;
+}
+
+/* Base geometry shape shared styles */
+.senior-hazard-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 28px;
+  color: white;
+  border: 2px solid white;
+  font-size: 14px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Triangle (Landslide) */
+.senior-hazard-badge.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 28px solid transparent;
+  /* The color is set via JS inline styles, we need to adapt */
+  background: none !important;
+  /* Override inline bg for triangle trick */
+  box-shadow: none !important;
+}
+
+.senior-hazard-badge.shape-triangle::after {
+  content: "🔺";
+  position: absolute;
+  top: 6px;
+  left: -8px;
+  font-size: 14px;
+}
+
+/* All Village Badges are Perfect Upright Circles */
+.senior-hazard-badge,
+.senior-hazard-badge.shape-diamond,
+.senior-hazard-badge.shape-circle,
+.senior-hazard-badge.shape-hexagon,
+.senior-hazard-badge.shape-triangle {
+  transform: none !important;
+  border-radius: 50% !important;
+  clip-path: none !important;
+}
+
+.senior-hazard-badge .hazard-geom-symbol {
+  transform: none !important;
+}
+
+/* Hexagon (GLOF/Multi) */
+.senior-hazard-badge.shape-hexagon {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border-radius: 0;
+}
+
+/* Radar Ping Rings */
+.dual-radar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.critical-pulse .ring-1,
+.danger-pulse .ring-1 {
+  animation: radar-ping 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.critical-pulse .ring-2,
+.danger-pulse .ring-2 {
+  animation: radar-ping 2s cubic-bezier(0.16, 1, 0.3, 1) infinite 650ms;
+}
+
+@keyframes radar-ping {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    border-width: 3px;
+  }
+
+  100% {
+    width: 150%;
+    height: 150%;
+    opacity: 0;
+    border-width: 0px;
+  }
+}
+
+/* Clean Geospatial Markers: Hide dense permanent elevation badges by default to prevent Himalayan card overlapping */
+.senior-elevation-tag {
+  display: none !important;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  gap: 4px;
+  margin-top: 4px;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Reveal elevation & threat tag on the SELECTED village or when HOVERED / TAPPED */
+.senior-hazard-pin-wrapper.village-selected-beacon .senior-elevation-tag,
+.senior-hazard-pin-wrapper:hover .senior-elevation-tag,
+.senior-hazard-pin-wrapper:active .senior-elevation-tag {
+  display: flex !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 9999 !important;
+  white-space: nowrap !important;
+}
+
+/* --- 11. MAP RIVERS: HYDRODYNAMIC FLOW --- */
+.animated-stream-flow-pulse {
+  stroke-dasharray: 8 16;
+  animation: stream-flow-scroll 1.5s linear infinite;
+}
+
+@keyframes stream-flow-scroll {
+  from {
+    stroke-dashoffset: 24;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- 12. LAYOUT HOTFIXES --- */
+/* Fix SVG ring squishing in left panel */
+.village-risk-ring-container {
+  width: 46px !important;
+  height: 46px !important;
+  flex-shrink: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Fix text wrapping in village info */
+.village-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.village-info .village-shelter-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Fix Bottom Sandbox Layout Overlaps */
+.simulation-dock,
+.sandbox-card {
+  z-index: 1000 !important;
+  background: var(--surface-primary) !important;
+  backdrop-filter: blur(20px) !important;
+  border-top: 1px solid var(--border-active) !important;
+}
+
+/* Fix Top Navbar cutoffs */
+.navbar .brand-text-container {
+  min-width: max-content;
+}
+
+.role-switcher {
+  flex-shrink: 0;
+}
+
+/* Fix Right Panel TreeSHAP visual overlapping */
+.xai-bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.xai-bar-label-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xai-waterfall-container {
+  padding-bottom: 12px;
+}
+
+/* Remove global dark map filter as it corrupts satellite/vector colors. Dark map is handled by GISMap2D basemap toggle */
+
+/* ==========================================================================
+   LAYOUT GRID OVERRIDES: Complete Control of Left & Right Sidebars
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .dashboard-container {
+    grid-template-columns: 320px 1fr 340px !important;
+  }
+
+  /* Right Panel Collapsed Only */
+  .dashboard-container.telemetry-collapsed {
+    grid-template-columns: 320px 1fr !important;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .dashboard-container {
+    grid-template-columns: 280px 1fr 300px !important;
+  }
+
+  .dashboard-container.telemetry-collapsed {
+    grid-template-columns: 280px 1fr !important;
+  }
+}
+
+@media (min-width: 1900px) {
+  .dashboard-container {
+    grid-template-columns: 360px 1fr 360px !important;
+  }
+
+  .dashboard-container.telemetry-collapsed {
+    grid-template-columns: 360px 1fr !important;
+  }
+}
+
+/* Ensure center-panel is relative so the absolute dock aligns to it, not the whole screen */
+.center-panel {
+  position: relative !important;
+}
+
+/* Position Bottom Sandbox as a FULL WIDTH DOCK inside the Map area ONLY */
+#tour-sandbox-card.full-width-dock {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  z-index: 2000 !important;
+  /* Above all leaflet controls */
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  margin: 0 !important;
+}
+
+/* Make sure header flexbox works cleanly */
+.sandbox-title-group {
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+/* Fix text wrapping inside the Sandbox header metrics */
+.sandbox-compact-preview {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 8px !important;
+}
+
+/* Navbar Flex Fix - ensure it doesn't push off screen or scroll horizontally */
+.navbar {
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-right: 16px !important;
+}
+
+.navbar::-webkit-scrollbar,
+.sandbox-compact-preview::-webkit-scrollbar {
+  display: none;
+}
+
+/* Position Hazard Filter Bar floating above the Sandbox horizontally centered */
+.hazard-filter-bar-container {
+  position: absolute !important;
+  bottom: 48px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  top: auto !important;
+  z-index: 1000 !important;
+}
+
+/* When Decision Support & XAI right panel is expanded, hide secondary badges (Pan-India, Debris Flow, Cloudburst, GLOF) */
+.dashboard-container:not(.telemetry-collapsed) .hazard-filter-pill .pill-badge {
+  display: none !important;
+}
+
+/* ==========================================================================
+   DESKTOP RIGHT-SIDE MAP NAVIGATION & LAYERS CONTROLS
+   Follows Google Maps / Mapbox established UX patterns.
+   ========================================================================== */
+
+/* Move Nav Controls Stack to the Right, below the National Alerts pill */
+.map-nav-controls {
+  position: absolute !important;
+  top: 104px !important;
+  right: 14px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 750 !important;
+  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Equalize the width of the top-right toggle buttons for neatness */
+.telemetry-expand-floating-btn,
+.drawer-toggle-tab-closed {
+  width: 235px !important;
+  justify-content: flex-start !important;
+}
+
+/* Move Layers Control to the Right, directly below the Nav Controls Stack */
+.google-layers-widget-container {
+  position: absolute !important;
+  top: 310px !important;
+  right: 14px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 2500 !important;
+  /* Must be > 2000 to float above expanded Sandbox */
+  transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Fix popover opening direction since the button is now on the right edge */
+.google-layers-popover-sheet {
+  right: 100% !important;
+  /* Open to the left of the button */
+  left: auto !important;
+  margin-right: 12px !important;
+  bottom: auto !important;
+  top: 0 !important;
+}
+
+/* Hide the "Layers" text to keep only the icon */
+.layers-btn-label {
+  display: none !important;
+}
+
+/* Make the trigger button perfectly square and add dark border for visibility */
+.google-layers-trigger-btn {
+  padding: 8px !important;
+  justify-content: center !important;
+  border: 2px solid #1e293b !important;
+}
+
+/* Decrease the height of the layers sheet so it doesn't get cut off */
+.sheet-scroll-body {
+  max-height: 280px !important;
+  overflow-y: auto !important;
+  padding-right: 8px !important;
+  /* Make room for scrollbar */
+}
+
+/* Float National Alerts Drawer above Layers widget */
+.national-alerts-drawer {
+  z-index: 3000 !important;
+}
+
+/* Neat scrollbar for the layers sheet */
+.sheet-scroll-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sheet-scroll-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sheet-scroll-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.sheet-scroll-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   DYNAMIC SHIFT UP FOR RIGHT-SIDE MAP CONTROLS
+   When the Right Panel (Decision Support) is OPEN, the floating toggle 
+   button disappears. We dynamically shift the remaining controls UP 
+   by 44px to fill the gap and keep the layout neat.
+   ========================================================================== */
+main:not(.telemetry-collapsed) .national-alerts-drawer {
+  top: 14px !important;
+}
+
+main:not(.telemetry-collapsed) .map-nav-controls {
+  top: 60px !important;
+  /* 104px - 44px */
+}
+
+main:not(.telemetry-collapsed) .google-layers-widget-container {
+  top: 266px !important;
+  /* 310px - 44px */
+}
+
+/* ==========================================================================
+   CUSTOM NEAT TOOLTIPS FOR STATE BUTTONS (HP, UK, SK, KL)
+   ========================================================================== */
+.basin-quick-tab-btn {
+  position: relative;
+  overflow: visible !important;
+}
+
+.basin-quick-tab-btn::after {
+  content: attr(data-location-tooltip);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-5px);
+  background: rgba(15, 23, 42, 0.98);
+  color: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  white-space: normal;
+  /* Allow long names like Kerala to wrap */
+  width: 210px;
+  /* Fixed width forces it to wrap and prevents horizontal stretching */
+  text-align: center;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+}
+
+.basin-quick-tab-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.basin-quick-tab-btn::before {
+  content: '';
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 5px 5px 5px;
+  border-style: solid;
+  border-color: transparent transparent rgba(56, 189, 248, 0.5) transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+}
+
+.basin-quick-tab-btn:hover::before {
+  opacity: 1;
+  top: calc(100% + 6px);
+}
+
+/* Prevent all tooltips from bleeding off the edges of the panel by offsetting them (5 buttons: ALL, HP, UK, SK, KL) */
+.basin-quick-tab-btn:nth-child(1)::after {
+  left: 0;
+  transform: translateX(0) translateY(-5px);
+}
+
+.basin-quick-tab-btn:nth-child(1):hover::after {
+  transform: translateX(0) translateY(0);
+}
+
+.basin-quick-tab-btn:nth-child(2)::after {
+  left: -10px;
+  transform: translateX(0) translateY(-5px);
+}
+
+.basin-quick-tab-btn:nth-child(2):hover::after {
+  transform: translateX(0) translateY(0);
+}
+
+.basin-quick-tab-btn:nth-child(3)::after {
+  left: 50%;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.basin-quick-tab-btn:nth-child(3):hover::after {
+  transform: translateX(-50%) translateY(0);
+}
+
+.basin-quick-tab-btn:nth-child(4)::after {
+  left: auto;
+  right: -10px;
+  transform: translateX(0) translateY(-5px);
+}
+
+.basin-quick-tab-btn:nth-child(4):hover::after {
+  transform: translateX(0) translateY(0);
+}
+
+.basin-quick-tab-btn:nth-child(5)::after {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(-5px);
+}
+
+.basin-quick-tab-btn:nth-child(5):hover::after {
+  transform: translateX(0) translateY(0);
+}
+
+/* ==========================================================================
+   NAVBAR COMPONENT BORDER RADIUS REFINEMENT (Rounded Rects instead of Pills)
+   ========================================================================== */
+.nav-emergency-cta-btn,
+.role-switcher,
+.live-pill,
+.hud-pill-group {
+  border-radius: 12px !important;
+}
+
+.role-btn,
+.hud-pill-btn {
+  border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   WHITE THEME MASTER UI/UX OVERRIDES
+   ========================================================================== */
+body.light-theme {
+  background-color: var(--canvas-deep, #f1f5f9) !important;
+  color: var(--text-primary, #0f172a) !important;
+  background-image:
+    linear-gradient(rgba(2, 132, 199, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 132, 199, 0.04) 1px, transparent 1px) !important;
+}
+
+body.light-theme .navbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.85) !important;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme .panel,
+body.light-theme .village-panel,
+body.light-theme .deep-dive-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .simulation-dock,
+body.light-theme .sandbox-card {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Light Theme Center HUD Navigation Bar */
+body.light-theme .hud-pill-group {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .hud-pill-btn {
+  color: #334155 !important;
+  border: 1px solid transparent !important;
+}
+
+body.light-theme .hud-pill-btn:hover {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.light-theme .hud-pill-btn.alerts-btn {
+  background: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #b45309 !important;
+}
+
+body.light-theme .hud-pill-btn.alerts-btn:hover {
+  background: #fde68a !important;
+  color: #92400e !important;
+}
+
+body.light-theme .hud-pill-btn.tour-btn {
+  color: #d97706 !important;
+}
+
+/* Light Theme Emergency Broadcast CTA Button */
+body.light-theme .nav-emergency-cta-btn {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
+  border: 1px solid #f87171 !important;
+  color: #dc2626 !important;
+  box-shadow: 0 1px 6px rgba(239, 68, 68, 0.2) !important;
+}
+
+body.light-theme .nav-emergency-cta-btn:hover {
+  background: #ef4444 !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Light Theme Mode Toggle Button */
+body.light-theme .theme-toggle-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .senior-elevation-tag {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .basin-quick-tab-btn::after {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(2, 132, 199, 0.5) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* --- SIDEBAR SYNCING & RADAR RELOAD RING --- */
+.sidebar-syncing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-cyan, #38bdf8);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.sync-spinner-ring {
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(56, 189, 248, 0.25);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: spin-clockwise 0.8s linear infinite;
+}
+
+@keyframes spin-clockwise {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.threat-bar-shimmer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0.45) 50%, rgba(56, 189, 248, 0.1) 100%);
+  background-size: 200% 100%;
+  border-radius: 9999px;
+  animation: shimmer-swipe 1.6s infinite linear;
+}
+
+@keyframes shimmer-swipe {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.sidebar-loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  text-align: center;
+  gap: 12px;
+}
+
+.radar-scanner-box {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+
+.radar-scanner-circle.outer {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.radar-scanner-circle.inner {
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+  border-radius: 50%;
+}
+
+.radar-sweep-blade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(56, 189, 248, 0.5) 0deg, rgba(56, 189, 248, 0.02) 60deg, transparent 61deg);
+  animation: radar-sweep-spin 2s linear infinite;
+}
+
+@keyframes radar-sweep-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-center-blip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+}
+
+.radar-loading-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary, #f8fafc);
+  letter-spacing: -0.01em;
+}
+
+.radar-loading-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #94a3b8);
+  max-width: 250px;
+  line-height: 1.35;
+}
+
+.skeleton-cards-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.village-skeleton-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.skeleton-rank-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skeleton-info-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skeleton-line-title {
+  width: 65%;
+  height: 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.skeleton-line-meta {
+  width: 85%;
+  height: 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.skeleton-line-foot {
+  width: 45%;
+  height: 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-ring-micro {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.shimmer-effect {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer-swipe 1.6s infinite linear;
+}
+
+
+
+/* ============================================================
+   WHAT-IF SIMULATION SANDBOX - LIGHT THEME REFINEMENT
+   ============================================================ */
+
+body.light-theme .sandbox-card {
+  background: #ffffff !important;
+  border-top: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* 1. Fix "ADJUST TELEMETRY" & Slider Labels (Make them crisp dark slate) */
+body.light-theme .sandbox-sliders-grid span,
+body.light-theme .slider-label-row span,
+body.light-theme .sandbox-interactive-grid span {
+  color: #0f172a !important;
+}
+
+/* Keep the slider values in high-visibility brand colors */
+body.light-theme .slider-val {
+  color: #0284c7 !important;
+  font-weight: 700 !important;
+}
+
+/* 2. Top CWC Hydrology Telemetry Banner (Soft light-grey strip instead of dark slab) */
+body.light-theme .sandbox-sliders-grid-wrapper>div:first-child {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .sandbox-sliders-grid-wrapper>div:first-child span {
+  color: #334155 !important;
+}
+
+/* 3. Slider Track contrast */
+body.light-theme .sandbox-card input[type="range"] {
+  background: #e2e8f0 !important;
+}
+
+/* 4. "Simulate Sensor Outage" Button in Light Mode */
+body.light-theme .sandbox-card .preset-btn {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .sandbox-card .preset-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+
+/* ============================================================
+   LANGUAGE & BASIN DROPDOWN - LIGHT THEME FIX
+   ============================================================ */
+
+/* 1. Make the container pill clean white */
+body.light-theme .basin-selector-container,
+body.light-theme .language-selector-container {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 2. Make the select box text dark slate */
+body.light-theme .basin-select-dropdown {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* 3. Make the popup menu options clean white with dark text */
+body.light-theme .basin-select-dropdown option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* ==========================================================================
+   SCIENTIFIC METHODOLOGY MODAL — ERGONOMICS + WHITE THEME SUPPORT
+   ========================================================================== */
+.methodology-modal-card {
+  width: 1020px !important;
+  max-width: 95vw !important;
+  padding: 0 !important;
+}
+
+.methodology-modal-card .modal-tabs-nav {
+  padding: 6px 20px 0 !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+
+.methodology-modal-card .modal-tabs-nav::-webkit-scrollbar {
+  display: none !important;
+}
+
+.methodology-modal-card .modal-tab-btn {
+  font-size: 0.78rem !important;
+  padding: 10px 12px !important;
+  border-radius: 8px 8px 0 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.methodology-modal-card .modal-tab-btn.active {
+  background: rgba(56, 189, 248, 0.08) !important;
+}
+
+.methodology-topology-stage {
+  height: min(580px, 66vh);
+  min-height: 420px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.methodology-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(51, 65, 85, 0.7);
+}
+
+.methodology-table-wrap .methodology-table {
+  margin-top: 0 !important;
+}
+
+.methodology-table-wrap .methodology-table th:first-child,
+.methodology-table-wrap .methodology-table td:first-child {
+  border-left: none !important;
+}
+
+.methodology-table-wrap .methodology-table th:last-child,
+.methodology-table-wrap .methodology-table td:last-child {
+  border-right: none !important;
+}
+
+.methodology-table-wrap .methodology-table tr:first-child th {
+  border-top: none !important;
+}
+
+.methodology-table-wrap .methodology-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+@media (max-width: 640px) {
+  .methodology-modal-card .modal-header {
+    padding: 12px 14px !important;
+  }
+
+  .methodology-modal-card .modal-title {
+    font-size: 0.9rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .methodology-modal-card .modal-body-content {
+    padding: 14px 16px !important;
+  }
+
+  .methodology-modal-card .physics-grid,
+  .methodology-modal-card .usps-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .methodology-topology-stage {
+    height: min(480px, 62vh);
+    min-height: 360px;
+  }
+}
+
+/* Light Theme Backdrop & Complete Methodology Modal Suite */
+body.light-theme .modal-backdrop {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+body.light-theme .methodology-modal-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .methodology-modal-card .modal-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body.light-theme .methodology-modal-card .modal-title {
+  color: #0f172a !important;
+}
+
+body.light-theme .methodology-modal-card .modal-tag {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+}
+
+body.light-theme .methodology-modal-card .modal-close-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+}
+
+body.light-theme .methodology-modal-card .modal-close-btn:hover {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
+}
+
+body.light-theme .methodology-modal-card .modal-tabs-nav {
+  background: #f1f5f9 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .methodology-modal-card .modal-tab-btn {
+  color: #475569 !important;
+}
+
+body.light-theme .methodology-modal-card .modal-tab-btn:hover {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+body.light-theme .methodology-modal-card .modal-tab-btn.active {
+  color: #0284c7 !important;
+  border-bottom: 2.5px solid #0284c7 !important;
+  background: #ffffff !important;
+}
+
+body.light-theme .methodology-modal-card .modal-body-content {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
+
+body.light-theme .methodology-modal-card .tab-section-title {
+  color: #0f172a !important;
+}
+
+body.light-theme .methodology-modal-card .tab-desc {
+  color: #475569 !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table-wrap {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table th {
+  background: #f1f5f9 !important;
+  color: #0369a1 !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table td {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table td b {
+  color: #0f172a !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table tr:nth-child(even) td {
+  background: #f8fafc !important;
+}
+
+body.light-theme .methodology-modal-card .methodology-table tr:hover td {
+  background: #f0f9ff !important;
+}
+
+body.light-theme .methodology-modal-card .badge-blue {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block;
+}
+
+body.light-theme .methodology-modal-card .badge-amber {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border: 1px solid #fde68a !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block;
+}
+
+body.light-theme .methodology-modal-card .badge-green {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block;
+}
+
+body.light-theme .methodology-modal-card .badge-red {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  display: inline-block;
+}
+
+body.light-theme .methodology-modal-card .physics-card,
+body.light-theme .methodology-modal-card .usp-card,
+body.light-theme .methodology-modal-card .piarc-step-item {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .methodology-modal-card .phase-num,
+body.light-theme .methodology-modal-card .usp-card h4 {
+  color: #0284c7 !important;
+}
+
+body.light-theme .methodology-modal-card .physics-card h4 {
+  color: #0f172a !important;
+}
+
+body.light-theme .methodology-modal-card .physics-card p,
+body.light-theme .methodology-modal-card .usp-card p {
+  color: #475569 !important;
+}
+
+body.light-theme .methodology-modal-card .step-badge {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+body.light-theme .methodology-modal-card .formula-box {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .methodology-modal-card .formula-box code {
+  color: #0369a1 !important;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE SYSTEM (<= 1024px)
+   Principal UI/UX Human Factors Architecture:
+   - Resets rigid desktop grid to clean single-column flex
+   - Ergonomic thumb-zone bottom tab bar (Map | Villages | Telemetry)
+   - Full-bleed interactive GIS map canvas without horizontal overflow
+   - Non-overlapping floating HUD elements & adaptive mobile drawer
+   ========================================================================== */
+@media (max-width: 1024px) {
+  /* 1. Mobile Container - Positioned precisely between navbar and bottom tabs */
+  .dashboard-container,
+  .dashboard-container.telemetry-collapsed {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 52px !important;
+    bottom: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* 2. Column Visibility & Tab Switching */
+  .col-wrapper {
+    display: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .col-wrapper.mobile-visible {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Center Map Viewport */
+  .center-panel.col-wrapper.col-map.mobile-visible {
+    overflow: hidden !important;
+    position: relative !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+
+  .center-panel.col-wrapper.col-map .map-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+
+  /* Left Villages List Panel */
+  .col-wrapper.col-villages.mobile-visible {
+    padding: 12px 12px 75px 12px !important;
+    background: var(--bg-primary, #0b0f19) !important;
+  }
+
+  /* Right AI Telemetry Panel */
+  .col-wrapper.col-telemetry.mobile-visible {
+    padding: 12px 12px 75px 12px !important;
+    background: var(--bg-primary, #0b0f19) !important;
+  }
+
+  body.light-theme .col-wrapper.col-villages.mobile-visible,
+  body.light-theme .col-wrapper.col-telemetry.mobile-visible {
+    background: #f8fafc !important;
+  }
+
+  /* 3. Bottom Fixed Ergonomic Tab Bar */
+  .mobile-tab-bar {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 56px !important;
+    z-index: 9999 !important;
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    padding: 4px 8px env(safe-area-inset-bottom, 4px) 8px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6) !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  body.light-theme .mobile-tab-bar {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-top: 1px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .mobile-tab-btn {
+    flex: 1 !important;
+    height: 48px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 4px 6px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #94a3b8 !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+  }
+
+  .mobile-tab-btn .mobile-tab-icon {
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+  }
+
+  .mobile-tab-btn .mobile-tab-label {
+    font-size: 0.68rem !important;
+    line-height: 1 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  .mobile-tab-btn.active {
+    background: rgba(56, 189, 248, 0.16) !important;
+    color: #38bdf8 !important;
+    font-weight: 700 !important;
+  }
+
+  body.light-theme .mobile-tab-btn {
+    color: #64748b !important;
+  }
+
+  body.light-theme .mobile-tab-btn.active {
+    background: #e0f2fe !important;
+    color: #0284c7 !important;
+  }
+
+  /* 4. Hide redundant desktop-only floating button on mobile */
+  .telemetry-expand-floating-btn {
+    display: none !important;
+  }
+
+  /* 5. Clean Mobile Map HUD Placement (Google Maps 1:1 Spatial Architecture) */
+  .universal-search-container {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100% - 20px) !important;
+    height: 42px !important;
+    z-index: 1300 !important;
+  }
+
+  .universal-search-container:focus-within {
+    width: auto !important;
+  }
+
+  .search-bar-inner {
+    border-radius: 24px !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  /* Hazard Filter Bar: Floating Category Chips directly beneath the search bar (Google Maps pattern) */
+  .hazard-filter-bar-container {
+    position: absolute !important;
+    top: 64px !important;
+    bottom: auto !important;
+    left: 10px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: calc(100% - 20px) !important;
+    z-index: 1250 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .hazard-filter-bar-container::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .hazard-filter-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px 2px !important;
+  }
+
+  .hazard-filter-pill {
+    flex-shrink: 0 !important;
+    padding: 6px 12px !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    border-radius: 9999px !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #f1f5f9 !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  body.light-theme .hazard-filter-pill {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* National Alerts: On mobile, Alerts is integrated cleanly as the first Chip in the category bar.
+     Hide the duplicate separate floating tab to eliminate Row 3 completely and unblock map pins. */
+  .drawer-toggle-tab-closed {
+    display: none !important;
+  }
+
+  .national-alerts-drawer.open {
+    position: fixed !important;
+    top: 52px !important;
+    bottom: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: auto !important;
+    z-index: 9999 !important;
+  }
+
+  .national-alerts-drawer.open .drawer-content {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  /* Right Tool Rail: Layers & Nav Controls stacked neatly on the right edge below chips */
+  .google-layers-widget-container {
+    position: absolute !important;
+    top: 116px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1200 !important;
+  }
+
+  .map-nav-controls {
+    position: absolute !important;
+    top: 162px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1200 !important;
+  }
+
+  /* Floating Bottom Actions: Balanced Left & Right above Sandbox */
+  #btn-toggle-bathymetry-hud,
+  .bathymetry-hud-toggle-btn {
+    position: absolute !important;
+    bottom: 54px !important;
+    left: 10px !important;
+    right: auto !important;
+    z-index: 1350 !important;
+    height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 0.72rem !important;
+    border-radius: 17px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .bathymetry-hud-modal-panel {
+    position: fixed !important;
+    bottom: 56px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100% - 16px) !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+    z-index: 9998 !important;
+    border-radius: 14px 14px 0 0 !important;
+  }
+
+  /* Compact What-If Sandbox Dock on mobile (Google Maps Bottom Sheet) */
+  #tour-sandbox-card.full-width-dock {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: 65vh !important;
+    overflow-y: auto !important;
+    z-index: 1400 !important;
+    border-radius: 16px 16px 0 0 !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45) !important;
+    border-bottom: none !important;
+    margin: 0 !important;
+  }
+
+  #tour-sandbox-card.full-width-dock.collapsed {
+    max-height: 44px !important;
+    overflow: hidden !important;
+    padding: 4px 10px !important;
+  }
+
+  .sandbox-pull-handle {
+    width: 36px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    margin: 0 auto 5px auto;
+  }
+
+  body.light-theme .sandbox-pull-handle {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .sandbox-compact-preview {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding-right: 12px !important;
+  }
+
+  /* 6. Aapda Mitra Mobile Placement (Google Maps Direction FAB placement) */
+  .aapda-launcher-wrapper {
+    position: fixed !important;
+    bottom: 112px !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 1350 !important;
+  }
+
+  .aapda-mitra-window {
+    position: fixed !important;
+    bottom: 56px !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: calc(100vw - 20px) !important;
+    max-width: 460px !important;
+    height: min(520px, calc(100dvh - 120px)) !important;
+    z-index: 9999 !important;
+  }
+
+  /* 7. Navbar Mobile Refinements */
+  .navbar {
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .navbar-brand-section {
+    gap: 6px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .brand-wrapper {
+    gap: 6px !important;
+  }
+
+  .logo-badge {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 15px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand-title {
+    font-size: 0.92rem !important;
+    white-space: nowrap !important;
+  }
+
+  .brand-tagline,
+  .brand-subtitle {
+    display: none !important;
+  }
+
+  .live-pill {
+    padding: 2px 6px !important;
+    font-size: 0.62rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar-hud-section {
+    display: none !important;
+  }
+
+  .navbar-actions-section .language-selector-container,
+  .navbar-actions-section .role-switcher {
+    display: none !important;
+  }
+
+  .navbar-actions-section {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .nav-emergency-cta-btn {
+    padding: 4px 8px !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+
+  .nav-emergency-cta-btn .cta-text {
+    display: none !important;
+  }
+
+  .nav-emergency-cta-btn::after {
+    content: 'CAP';
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .theme-toggle-btn .theme-toggle-label {
+    display: none !important;
+  }
+
+  .theme-toggle-btn {
+    padding: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .mobile-hamburger-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    background: rgba(30, 41, 59, 0.8) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    color: #f8fafc !important;
+    font-size: 1.15rem !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+
+  body.light-theme .mobile-hamburger-btn {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  /* Mobile Slide-Down Drawer */
+  .navbar-mobile-drawer {
+    position: fixed !important;
+    top: 54px !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.4) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    padding: 16px 20px 24px 20px !important;
+    z-index: 9999 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+    animation: slideDownDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  body.light-theme .navbar-mobile-drawer {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 2px solid #0284c7 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  @keyframes slideDownDrawer {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mobile-drawer-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  body.light-theme .mobile-drawer-header {
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .drawer-title {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: #38bdf8 !important;
+  }
+
+  body.light-theme .drawer-title {
+    color: #0284c7 !important;
+  }
+
+  .drawer-close-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #94a3b8 !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+  }
+
+  .drawer-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .drawer-label {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #94a3b8 !important;
+  }
+
+  body.light-theme .drawer-label {
+    color: #64748b !important;
+  }
+
+  .drawer-action-list {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .drawer-action-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    background: rgba(30, 41, 59, 0.7) !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    color: #f1f5f9 !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    transition: all 0.2s ease !important;
+  }
+
+  body.light-theme .drawer-action-btn {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .drawer-action-btn:hover {
+    background: rgba(56, 189, 248, 0.2) !important;
+    border-color: #38bdf8 !important;
+  }
+}
+
+/* On desktop, hide mobile hamburger, drawer, and mobile alert chip */
+@media (min-width: 1025px) {
+  .mobile-hamburger-btn,
+  .navbar-mobile-drawer,
+  .alerts-chip {
+    display: none !important;
+  }
+}
