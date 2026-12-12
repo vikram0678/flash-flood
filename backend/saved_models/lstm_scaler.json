@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0",
+  "features": [
+    "precipitation_mm",
+    "rain_3d_sum_mm",
+    "rain_7d_sum_mm",
+    "soil_moisture",
+    "river_discharge_m3s",
+    "elevation_m",
+    "relative_humidity_pct",
+    "temperature_c"
+  ],
+  "log1p_features": [
+    "precipitation_mm",
+    "rain_3d_sum_mm",
+    "rain_7d_sum_mm",
+    "river_discharge_m3s"
+  ],
+  "transform_spec": {
+    "precipitation_mm": "log1p_zscore",
+    "rain_3d_sum_mm": "log1p_zscore",
+    "rain_7d_sum_mm": "log1p_zscore",
+    "soil_moisture": "linear_zscore",
+    "river_discharge_m3s": "log1p_zscore",
+    "elevation_m": "linear_zscore",
+    "relative_humidity_pct": "linear_zscore",
+    "temperature_c": "linear_zscore"
+  },
+  "mean": [
+    0.99252718,
+    1.73933623,
+    2.54066675,
+    0.31975077,
+    1.99319967,
+    1049.09396805,
+    66.42449486,
+    17.57858229
+  ],
+  "scale": [
+    1.18331372,
+    1.52184864,
+    1.68221735,
+    0.12294913,
+    1.40200766,
+    581.93672322,
+    17.5856792,
+    7.68032656
+  ],
+  "seq_len": 7,
+  "fit_scope": "train_split_only",
+  "legacy_mode": false
+}
