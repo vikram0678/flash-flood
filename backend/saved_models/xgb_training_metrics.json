@@ -1,0 +1,995 @@
+{
+  "backend": "XGBoost",
+  "data_source": "REAL_MULTISOURCE (real_multisource_training_data.csv)",
+  "test_rows": 184072,
+  "val_calibrated_thresholds": {
+    "full_flood": 0.49,
+    "fallback_flood": 0.42
+  },
+  "full_flood": {
+    "rmse": 0.0631,
+    "mae": 0.0408,
+    "r2": 0.743,
+    "roc_auc": 0.9594,
+    "pr_auc": 0.3673,
+    "precision": 0.3474,
+    "recall": 0.4346,
+    "f1": 0.3861,
+    "false_alarm_rate": 0.0071,
+    "accuracy": 0.9881,
+    "positive_rate": 0.0086
+  },
+  "full_landslide": {
+    "rmse": 0.0507,
+    "mae": 0.0336,
+    "r2": 0.8947,
+    "roc_auc": 0.9041,
+    "pr_auc": 0.6933,
+    "precision": 0.6248,
+    "recall": 0.7035,
+    "f1": 0.6618,
+    "false_alarm_rate": 0.0826,
+    "accuracy": 0.8824,
+    "positive_rate": 0.1636
+  },
+  "fallback_flood": {
+    "rmse": 0.0774,
+    "mae": 0.0548,
+    "r2": 0.613,
+    "roc_auc": 0.9686,
+    "pr_auc": 0.3225,
+    "precision": 0.255,
+    "recall": 0.4491,
+    "f1": 0.3253,
+    "false_alarm_rate": 0.0114,
+    "accuracy": 0.9839,
+    "positive_rate": 0.0086
+  },
+  "fallback_landslide": {
+    "rmse": 0.0515,
+    "mae": 0.0365,
+    "r2": 0.8916,
+    "roc_auc": 0.8865,
+    "pr_auc": 0.6786,
+    "precision": 0.6311,
+    "recall": 0.6296,
+    "f1": 0.6304,
+    "false_alarm_rate": 0.072,
+    "accuracy": 0.8792,
+    "positive_rate": 0.1636
+  },
+  "calibration": {
+    "recommended_mode": "uncalibrated_raw",
+    "raw_brier": 0.057771,
+    "raw_ece": 0.196812,
+    "platt_brier": 0.007334,
+    "platt_ece": 0.003452,
+    "platt_recall": 0.0057,
+    "isotonic_brier": 0.007051,
+    "isotonic_ece": 0.001565,
+    "isotonic_recall": 0.0126,
+    "full_report": {
+      "calibration_sample_size": 184072,
+      "val_positive_count": 753,
+      "test_sample_size": 184072,
+      "test_positive_count": 1590,
+      "decision_threshold": 0.49,
+      "raw": {
+        "mode": "uncalibrated_raw",
+        "brier_score": 0.057771,
+        "ece": 0.196812,
+        "mce": 0.396898,
+        "roc_auc": 0.9594,
+        "pr_auc": 0.3673,
+        "recall": 0.4346,
+        "precision": 0.3474,
+        "f1": 0.3861,
+        "false_alarm_rate": 0.0071,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 39142,
+            "mean_predicted": 0.0586,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0586
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 64089,
+            "mean_predicted": 0.1528,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.1528
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 40251,
+            "mean_predicted": 0.2393,
+            "empirical_frequency": 0.0012,
+            "calibration_gap": 0.238
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 20427,
+            "mean_predicted": 0.3503,
+            "empirical_frequency": 0.0092,
+            "calibration_gap": 0.3411
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 18668,
+            "mean_predicted": 0.4357,
+            "empirical_frequency": 0.0388,
+            "calibration_gap": 0.3969
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 1468,
+            "mean_predicted": 0.5294,
+            "empirical_frequency": 0.4108,
+            "calibration_gap": 0.1187
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 27,
+            "mean_predicted": 0.6287,
+            "empirical_frequency": 0.9259,
+            "calibration_gap": 0.2972
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 0,
+            "mean_predicted": 0.85,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 0,
+            "mean_predicted": 0.95,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          }
+        ]
+      },
+      "platt": {
+        "mode": "platt_val_fitted",
+        "brier_score": 0.007334,
+        "ece": 0.003452,
+        "mce": 0.487088,
+        "roc_auc": 0.9594,
+        "pr_auc": 0.3673,
+        "recall": 0.0057,
+        "precision": 1.0,
+        "f1": 0.0113,
+        "false_alarm_rate": 0.0,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 182447,
+            "mean_predicted": 0.0065,
+            "empirical_frequency": 0.0052,
+            "calibration_gap": 0.0013
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1313,
+            "mean_predicted": 0.1337,
+            "empirical_frequency": 0.3229,
+            "calibration_gap": 0.1892
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 257,
+            "mean_predicted": 0.2377,
+            "empirical_frequency": 0.6848,
+            "calibration_gap": 0.4471
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 38,
+            "mean_predicted": 0.3287,
+            "empirical_frequency": 0.8158,
+            "calibration_gap": 0.4871
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 9,
+            "mean_predicted": 0.4307,
+            "empirical_frequency": 0.8889,
+            "calibration_gap": 0.4582
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 4,
+            "mean_predicted": 0.5303,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.4697
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 4,
+            "mean_predicted": 0.6344,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.3656
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 0,
+            "mean_predicted": 0.85,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 0,
+            "mean_predicted": 0.95,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          }
+        ]
+      },
+      "isotonic": {
+        "mode": "isotonic_val_fitted",
+        "brier_score": 0.007051,
+        "ece": 0.001565,
+        "mce": 0.367688,
+        "roc_auc": 0.9552,
+        "pr_auc": 0.3316,
+        "recall": 0.0126,
+        "precision": 0.9524,
+        "f1": 0.0248,
+        "false_alarm_rate": 0.0,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 182836,
+            "mean_predicted": 0.0056,
+            "empirical_frequency": 0.0055,
+            "calibration_gap": 0.0001
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 596,
+            "mean_predicted": 0.1643,
+            "empirical_frequency": 0.2752,
+            "calibration_gap": 0.1108
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 378,
+            "mean_predicted": 0.2838,
+            "empirical_frequency": 0.5926,
+            "calibration_gap": 0.3088
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 241,
+            "mean_predicted": 0.3336,
+            "empirical_frequency": 0.7012,
+            "calibration_gap": 0.3677
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 0,
+            "mean_predicted": 0.45,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 0,
+            "mean_predicted": 0.55,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 0,
+            "mean_predicted": 0.65,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 15,
+            "mean_predicted": 0.875,
+            "empirical_frequency": 0.9333,
+            "calibration_gap": 0.0583
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 6,
+            "mean_predicted": 0.9885,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.0115
+          }
+        ]
+      },
+      "recommended_mode": "uncalibrated_raw",
+      "calibration_note": "Calibrators fitted strictly on chronological validation split; held-out calibration indicates relative ranking/Brier improvement, not an operational guarantee."
+    }
+  },
+  "event_level_test": {
+    "threshold": 0.49,
+    "config": {
+      "max_gap_steps": 2,
+      "min_separation_steps": 6,
+      "lead_lookback_steps": 6,
+      "steps_per_year": 8760
+    },
+    "total_monitoring_steps": 184072,
+    "actual_events": 259,
+    "detected_events": 234,
+    "missed_events": 25,
+    "predicted_episodes": 526,
+    "duplicate_detections": 22,
+    "false_alarm_episodes": 272,
+    "event_recall": 0.9035,
+    "event_precision": 0.4829,
+    "false_alarms_per_1000_steps": 1.4777,
+    "false_alarms_per_basin_year": 12.94,
+    "lead_time_steps": {
+      "count": 234,
+      "mean": 0.53,
+      "median": 0.0,
+      "p90": 2.0,
+      "early_onset_count": 64
+    },
+    "per_group": [
+      {
+        "group": "Pandoh",
+        "steps": 6574,
+        "actual_events": 19,
+        "detected_events": 16,
+        "missed_events": 3,
+        "false_alarm_episodes": 9,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Aut",
+        "steps": 6574,
+        "actual_events": 18,
+        "detected_events": 13,
+        "missed_events": 5,
+        "false_alarm_episodes": 9,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Thalot",
+        "steps": 6574,
+        "actual_events": 17,
+        "detected_events": 15,
+        "missed_events": 2,
+        "false_alarm_episodes": 15,
+        "duplicate_detections": 4
+      },
+      {
+        "group": "Nagwain",
+        "steps": 6574,
+        "actual_events": 12,
+        "detected_events": 11,
+        "missed_events": 1,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Jhatingri",
+        "steps": 6574,
+        "actual_events": 13,
+        "detected_events": 11,
+        "missed_events": 2,
+        "false_alarm_episodes": 14,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Bajaura",
+        "steps": 6574,
+        "actual_events": 16,
+        "detected_events": 16,
+        "missed_events": 0,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Batseri / Sangla",
+        "steps": 6574,
+        "actual_events": 9,
+        "detected_events": 6,
+        "missed_events": 3,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kotropi",
+        "steps": 6574,
+        "actual_events": 10,
+        "detected_events": 10,
+        "missed_events": 0,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kanon / Nirmand",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 16,
+        "missed_events": 7,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 3
+      },
+      {
+        "group": "Janglikh",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 23,
+        "missed_events": 0,
+        "false_alarm_episodes": 21,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Samej / Rampur",
+        "steps": 6574,
+        "actual_events": 7,
+        "detected_events": 6,
+        "missed_events": 1,
+        "false_alarm_episodes": 5,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dharali / Harsil",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Sayanchatti",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 23,
+        "missed_events": 0,
+        "false_alarm_episodes": 37,
+        "duplicate_detections": 4
+      },
+      {
+        "group": "Tamak / Niti Valley",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 16,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Paturi / Oath",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 23,
+        "missed_events": 0,
+        "false_alarm_episodes": 36,
+        "duplicate_detections": 3
+      },
+      {
+        "group": "Okhimath",
+        "steps": 6574,
+        "actual_events": 15,
+        "detected_events": 14,
+        "missed_events": 1,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Chungthang",
+        "steps": 6574,
+        "actual_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rafong",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 2,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rimbi",
+        "steps": 6574,
+        "actual_events": 4,
+        "detected_events": 4,
+        "missed_events": 0,
+        "false_alarm_episodes": 3,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Melli Bazaar",
+        "steps": 6574,
+        "actual_events": 5,
+        "detected_events": 5,
+        "missed_events": 0,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dikchu",
+        "steps": 6574,
+        "actual_events": 5,
+        "detected_events": 5,
+        "missed_events": 0,
+        "false_alarm_episodes": 3,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Chooralmala",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 6,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Mundakkai",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Pettimudi",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Kottakamboor",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kavalappara",
+        "steps": 6574,
+        "actual_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Nagano_Japan",
+        "steps": 6574,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Innsbruck_Austria",
+        "steps": 6574,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      }
+    ]
+  },
+  "event_level_fallback_test": {
+    "threshold": 0.42,
+    "config": {
+      "max_gap_steps": 2,
+      "min_separation_steps": 6,
+      "lead_lookback_steps": 6,
+      "steps_per_year": 8760
+    },
+    "total_monitoring_steps": 184072,
+    "actual_events": 259,
+    "detected_events": 222,
+    "missed_events": 37,
+    "predicted_episodes": 672,
+    "duplicate_detections": 25,
+    "false_alarm_episodes": 431,
+    "event_recall": 0.8571,
+    "event_precision": 0.3586,
+    "false_alarms_per_1000_steps": 2.3415,
+    "false_alarms_per_basin_year": 20.51,
+    "lead_time_steps": {
+      "count": 222,
+      "mean": 2.0,
+      "median": 0.0,
+      "p90": 4.0,
+      "early_onset_count": 72
+    },
+    "per_group": [
+      {
+        "group": "Pandoh",
+        "steps": 6574,
+        "actual_events": 19,
+        "detected_events": 14,
+        "missed_events": 5,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Aut",
+        "steps": 6574,
+        "actual_events": 18,
+        "detected_events": 13,
+        "missed_events": 5,
+        "false_alarm_episodes": 12,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Thalot",
+        "steps": 6574,
+        "actual_events": 17,
+        "detected_events": 14,
+        "missed_events": 3,
+        "false_alarm_episodes": 17,
+        "duplicate_detections": 5
+      },
+      {
+        "group": "Nagwain",
+        "steps": 6574,
+        "actual_events": 12,
+        "detected_events": 12,
+        "missed_events": 0,
+        "false_alarm_episodes": 13,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Jhatingri",
+        "steps": 6574,
+        "actual_events": 13,
+        "detected_events": 10,
+        "missed_events": 3,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 4
+      },
+      {
+        "group": "Bajaura",
+        "steps": 6574,
+        "actual_events": 16,
+        "detected_events": 12,
+        "missed_events": 4,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Batseri / Sangla",
+        "steps": 6574,
+        "actual_events": 9,
+        "detected_events": 6,
+        "missed_events": 3,
+        "false_alarm_episodes": 13,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kotropi",
+        "steps": 6574,
+        "actual_events": 10,
+        "detected_events": 8,
+        "missed_events": 2,
+        "false_alarm_episodes": 7,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kanon / Nirmand",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 17,
+        "missed_events": 6,
+        "false_alarm_episodes": 5,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Janglikh",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 19,
+        "missed_events": 4,
+        "false_alarm_episodes": 15,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Samej / Rampur",
+        "steps": 6574,
+        "actual_events": 7,
+        "detected_events": 5,
+        "missed_events": 2,
+        "false_alarm_episodes": 1,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dharali / Harsil",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 9,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Sayanchatti",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 23,
+        "missed_events": 0,
+        "false_alarm_episodes": 36,
+        "duplicate_detections": 5
+      },
+      {
+        "group": "Tamak / Niti Valley",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Paturi / Oath",
+        "steps": 6574,
+        "actual_events": 23,
+        "detected_events": 23,
+        "missed_events": 0,
+        "false_alarm_episodes": 48,
+        "duplicate_detections": 4
+      },
+      {
+        "group": "Okhimath",
+        "steps": 6574,
+        "actual_events": 15,
+        "detected_events": 15,
+        "missed_events": 0,
+        "false_alarm_episodes": 15,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Chungthang",
+        "steps": 6574,
+        "actual_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alarm_episodes": 6,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rafong",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 21,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rimbi",
+        "steps": 6574,
+        "actual_events": 4,
+        "detected_events": 4,
+        "missed_events": 0,
+        "false_alarm_episodes": 21,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Melli Bazaar",
+        "steps": 6574,
+        "actual_events": 5,
+        "detected_events": 5,
+        "missed_events": 0,
+        "false_alarm_episodes": 22,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dikchu",
+        "steps": 6574,
+        "actual_events": 5,
+        "detected_events": 5,
+        "missed_events": 0,
+        "false_alarm_episodes": 23,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Chooralmala",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 30,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Mundakkai",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 29,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Pettimudi",
+        "steps": 6574,
+        "actual_events": 3,
+        "detected_events": 3,
+        "missed_events": 0,
+        "false_alarm_episodes": 17,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Kottakamboor",
+        "steps": 6574,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 3,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kavalappara",
+        "steps": 6574,
+        "actual_events": 2,
+        "detected_events": 2,
+        "missed_events": 0,
+        "false_alarm_episodes": 29,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Nagano_Japan",
+        "steps": 6574,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 3,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Innsbruck_Austria",
+        "steps": 6574,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      }
+    ]
+  },
+  "lobo_cv": {
+    "basins_tested": [
+      "Pandoh",
+      "Kotropi",
+      "Paturi / Oath",
+      "Chooralmala"
+    ],
+    "mean_rmse": 0.0542,
+    "mean_r2": 0.6766,
+    "mean_roc_auc": 0.9731,
+    "mean_pr_auc": 0.2452,
+    "per_basin": [
+      {
+        "rmse": 0.0493,
+        "mae": 0.0258,
+        "r2": 0.7045,
+        "roc_auc": 0.9699,
+        "pr_auc": 0.1982,
+        "precision": 0.4545,
+        "recall": 0.0442,
+        "f1": 0.0806,
+        "false_alarm_rate": 0.0003,
+        "accuracy": 0.9948,
+        "positive_rate": 0.0052,
+        "held_out_basin": "Pandoh"
+      },
+      {
+        "rmse": 0.0498,
+        "mae": 0.0254,
+        "r2": 0.7387,
+        "roc_auc": 0.9878,
+        "pr_auc": 0.3351,
+        "precision": 0.4896,
+        "recall": 0.2089,
+        "f1": 0.2928,
+        "false_alarm_rate": 0.0011,
+        "accuracy": 0.9948,
+        "positive_rate": 0.0051,
+        "held_out_basin": "Kotropi"
+      },
+      {
+        "rmse": 0.0588,
+        "mae": 0.0244,
+        "r2": 0.7971,
+        "roc_auc": 0.9688,
+        "pr_auc": 0.3232,
+        "precision": 0.5,
+        "recall": 0.0024,
+        "f1": 0.0048,
+        "false_alarm_rate": 0.0,
+        "accuracy": 0.9905,
+        "positive_rate": 0.0095,
+        "held_out_basin": "Paturi / Oath"
+      },
+      {
+        "rmse": 0.0588,
+        "mae": 0.0357,
+        "r2": 0.4661,
+        "roc_auc": 0.9659,
+        "pr_auc": 0.1244,
+        "precision": 0.1308,
+        "recall": 0.1619,
+        "f1": 0.1447,
+        "false_alarm_rate": 0.0026,
+        "accuracy": 0.9954,
+        "positive_rate": 0.0024,
+        "held_out_basin": "Chooralmala"
+      }
+    ]
+  }
+}
