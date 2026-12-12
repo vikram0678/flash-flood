@@ -1,0 +1,16 @@
+{
+  "total_rows": 86418,
+  "unique_stations": 50,
+  "unique_basins": 38,
+  "flood_events": 2966,
+  "flood_event_rate": 0.0343,
+  "sources": {
+    "PILOT_OPENMETEO_GLOFAS_DAILY": 51128,
+    "INDIAN_CONTIGUOUS_GROUND_TRUTH": 21900,
+    "HIMALAYAN_DHM_SERIES": 13390
+  },
+  "date_range": [
+    "2013-10-27 00:00:00",
+    "2026-08-31 00:00:00"
+  ]
+}
