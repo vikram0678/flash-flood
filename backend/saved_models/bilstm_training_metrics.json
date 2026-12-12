@@ -1,0 +1,638 @@
+{
+  "model_name": "PyTorch_24h_BiLSTM",
+  "device": "cpu",
+  "seq_len_hours": 24,
+  "preprocessing": "log1p(rainfall) + StandardScaler (train-only)",
+  "train_seconds": 299.11,
+  "model_size_kb": 596.65,
+  "best_val_loss": 0.03104,
+  "val_calibrated_flood_threshold": 0.5,
+  "splits": {
+    "train": 160000,
+    "val": 183400,
+    "test": 183400
+  },
+  "ood_calibration": {
+    "val_sample_count": 184072,
+    "maha_quantile": 0.99,
+    "feature_z_quantile": 0.995,
+    "mahalanobis_threshold": 7.0987,
+    "feature_z_threshold": 5.5068,
+    "val_maha_p95": 5.3851,
+    "val_maha_p99": 7.0987,
+    "val_maha_max": 22.738,
+    "val_false_ood_rate": 0.0105,
+    "val_high_ood_rate": 0.001
+  },
+  "flood_test_metrics": {
+    "rmse": 0.091,
+    "mae": 0.0563,
+    "r2": 0.4652,
+    "roc_auc": 0.9298,
+    "pr_auc": 0.2521,
+    "precision": 0.266,
+    "recall": 0.3667,
+    "f1": 0.3083,
+    "false_alarm_rate": 0.0088,
+    "accuracy": 0.9857,
+    "positive_rate": 0.0087
+  },
+  "landslide_test_metrics": {
+    "rmse": 0.0766,
+    "mae": 0.0535,
+    "r2": 0.7594,
+    "roc_auc": 0.9392,
+    "pr_auc": 0.6649,
+    "precision": 0.5315,
+    "recall": 0.9148,
+    "f1": 0.6724,
+    "false_alarm_rate": 0.1275,
+    "accuracy": 0.8783,
+    "positive_rate": 0.1365
+  },
+  "calibration": {
+    "recommended_mode": "uncalibrated_raw",
+    "raw_brier": 0.071318,
+    "raw_ece": 0.215342,
+    "platt_brier": 0.008131,
+    "platt_ece": 0.001561,
+    "platt_recall": 0.0,
+    "isotonic_brier": 0.007518,
+    "isotonic_ece": 0.001187,
+    "isotonic_recall": 0.0057,
+    "full_report": {
+      "calibration_sample_size": 183400,
+      "val_positive_count": 753,
+      "test_sample_size": 183400,
+      "test_positive_count": 1590,
+      "decision_threshold": 0.5,
+      "raw": {
+        "mode": "uncalibrated_raw",
+        "brier_score": 0.071318,
+        "ece": 0.215342,
+        "mce": 0.425443,
+        "roc_auc": 0.9298,
+        "pr_auc": 0.2521,
+        "recall": 0.3667,
+        "precision": 0.266,
+        "f1": 0.3083,
+        "false_alarm_rate": 0.0088,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 40364,
+            "mean_predicted": 0.0551,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0551
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 58147,
+            "mean_predicted": 0.1494,
+            "empirical_frequency": 0.0004,
+            "calibration_gap": 0.1491
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 32006,
+            "mean_predicted": 0.2501,
+            "empirical_frequency": 0.0009,
+            "calibration_gap": 0.2492
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 16702,
+            "mean_predicted": 0.3405,
+            "empirical_frequency": 0.005,
+            "calibration_gap": 0.3355
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 33989,
+            "mean_predicted": 0.4512,
+            "empirical_frequency": 0.0257,
+            "calibration_gap": 0.4254
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 2187,
+            "mean_predicted": 0.5202,
+            "empirical_frequency": 0.2643,
+            "calibration_gap": 0.2559
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 5,
+            "mean_predicted": 0.6102,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.3898
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 0,
+            "mean_predicted": 0.85,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 0,
+            "mean_predicted": 0.95,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          }
+        ]
+      },
+      "platt": {
+        "mode": "platt_val_fitted",
+        "brier_score": 0.008131,
+        "ece": 0.001561,
+        "mce": 0.691898,
+        "roc_auc": 0.9298,
+        "pr_auc": 0.2521,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 183343,
+            "mean_predicted": 0.0071,
+            "empirical_frequency": 0.0084,
+            "calibration_gap": 0.0013
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 57,
+            "mean_predicted": 0.1151,
+            "empirical_frequency": 0.807,
+            "calibration_gap": 0.6919
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 0,
+            "mean_predicted": 0.25,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 0,
+            "mean_predicted": 0.35,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 0,
+            "mean_predicted": 0.45,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 0,
+            "mean_predicted": 0.55,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 0,
+            "mean_predicted": 0.65,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 0,
+            "mean_predicted": 0.85,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 0,
+            "mean_predicted": 0.95,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          }
+        ]
+      },
+      "isotonic": {
+        "mode": "isotonic_val_fitted",
+        "brier_score": 0.007518,
+        "ece": 0.001187,
+        "mce": 0.5,
+        "roc_auc": 0.9268,
+        "pr_auc": 0.227,
+        "recall": 0.0057,
+        "precision": 1.0,
+        "f1": 0.0113,
+        "false_alarm_rate": 0.0,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 181971,
+            "mean_predicted": 0.0059,
+            "empirical_frequency": 0.0061,
+            "calibration_gap": 0.0002
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 724,
+            "mean_predicted": 0.1165,
+            "empirical_frequency": 0.2169,
+            "calibration_gap": 0.1003
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 343,
+            "mean_predicted": 0.2131,
+            "empirical_frequency": 0.3557,
+            "calibration_gap": 0.1425
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 263,
+            "mean_predicted": 0.3837,
+            "empirical_frequency": 0.5057,
+            "calibration_gap": 0.1221
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 90,
+            "mean_predicted": 0.4,
+            "empirical_frequency": 0.7222,
+            "calibration_gap": 0.3222
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 1,
+            "mean_predicted": 0.5,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.5
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 3,
+            "mean_predicted": 0.6342,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.3658
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 0,
+            "mean_predicted": 0.75,
+            "empirical_frequency": 0.0,
+            "calibration_gap": 0.0
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 1,
+            "mean_predicted": 0.8893,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.1107
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 4,
+            "mean_predicted": 1.0,
+            "empirical_frequency": 1.0,
+            "calibration_gap": 0.0
+          }
+        ]
+      },
+      "recommended_mode": "uncalibrated_raw",
+      "calibration_note": "Calibrators fitted strictly on chronological validation split; held-out calibration indicates relative ranking/Brier improvement, not an operational guarantee."
+    }
+  },
+  "event_level_test": {
+    "threshold": 0.5,
+    "config": {
+      "max_gap_steps": 2,
+      "min_separation_steps": 6,
+      "lead_lookback_steps": 6,
+      "steps_per_year": 8760
+    },
+    "total_monitoring_steps": 183400,
+    "actual_events": 259,
+    "detected_events": 147,
+    "missed_events": 112,
+    "predicted_episodes": 407,
+    "duplicate_detections": 15,
+    "false_alarm_episodes": 250,
+    "event_recall": 0.5676,
+    "event_precision": 0.3857,
+    "false_alarms_per_1000_steps": 1.3631,
+    "false_alarms_per_basin_year": 11.94,
+    "lead_time_steps": {
+      "count": 147,
+      "mean": 1.23,
+      "median": 1.0,
+      "p90": 4.0,
+      "early_onset_count": 76
+    },
+    "per_group": [
+      {
+        "group": "Aut",
+        "steps": 6550,
+        "actual_events": 18,
+        "detected_events": 8,
+        "missed_events": 10,
+        "false_alarm_episodes": 10,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Bajaura",
+        "steps": 6550,
+        "actual_events": 16,
+        "detected_events": 9,
+        "missed_events": 7,
+        "false_alarm_episodes": 15,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Batseri / Sangla",
+        "steps": 6550,
+        "actual_events": 9,
+        "detected_events": 4,
+        "missed_events": 5,
+        "false_alarm_episodes": 12,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Chooralmala",
+        "steps": 6550,
+        "actual_events": 1,
+        "detected_events": 1,
+        "missed_events": 0,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Chungthang",
+        "steps": 6550,
+        "actual_events": 2,
+        "detected_events": 0,
+        "missed_events": 2,
+        "false_alarm_episodes": 1,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dharali / Harsil",
+        "steps": 6550,
+        "actual_events": 3,
+        "detected_events": 1,
+        "missed_events": 2,
+        "false_alarm_episodes": 5,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Dikchu",
+        "steps": 6550,
+        "actual_events": 5,
+        "detected_events": 2,
+        "missed_events": 3,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Innsbruck_Austria",
+        "steps": 6550,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Janglikh",
+        "steps": 6550,
+        "actual_events": 23,
+        "detected_events": 15,
+        "missed_events": 8,
+        "false_alarm_episodes": 18,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Jhatingri",
+        "steps": 6550,
+        "actual_events": 13,
+        "detected_events": 8,
+        "missed_events": 5,
+        "false_alarm_episodes": 18,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Kanon / Nirmand",
+        "steps": 6550,
+        "actual_events": 23,
+        "detected_events": 18,
+        "missed_events": 5,
+        "false_alarm_episodes": 33,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Kavalappara",
+        "steps": 6550,
+        "actual_events": 2,
+        "detected_events": 0,
+        "missed_events": 2,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kotropi",
+        "steps": 6550,
+        "actual_events": 10,
+        "detected_events": 7,
+        "missed_events": 3,
+        "false_alarm_episodes": 12,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Kottakamboor",
+        "steps": 6550,
+        "actual_events": 1,
+        "detected_events": 0,
+        "missed_events": 1,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Melli Bazaar",
+        "steps": 6550,
+        "actual_events": 5,
+        "detected_events": 4,
+        "missed_events": 1,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Mundakkai",
+        "steps": 6550,
+        "actual_events": 1,
+        "detected_events": 0,
+        "missed_events": 1,
+        "false_alarm_episodes": 2,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Nagano_Japan",
+        "steps": 6550,
+        "actual_events": 0,
+        "detected_events": 0,
+        "missed_events": 0,
+        "false_alarm_episodes": 1,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Nagwain",
+        "steps": 6550,
+        "actual_events": 12,
+        "detected_events": 6,
+        "missed_events": 6,
+        "false_alarm_episodes": 7,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Okhimath",
+        "steps": 6550,
+        "actual_events": 15,
+        "detected_events": 7,
+        "missed_events": 8,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Pandoh",
+        "steps": 6550,
+        "actual_events": 19,
+        "detected_events": 11,
+        "missed_events": 8,
+        "false_alarm_episodes": 11,
+        "duplicate_detections": 1
+      },
+      {
+        "group": "Paturi / Oath",
+        "steps": 6550,
+        "actual_events": 23,
+        "detected_events": 16,
+        "missed_events": 7,
+        "false_alarm_episodes": 19,
+        "duplicate_detections": 2
+      },
+      {
+        "group": "Pettimudi",
+        "steps": 6550,
+        "actual_events": 3,
+        "detected_events": 1,
+        "missed_events": 2,
+        "false_alarm_episodes": 4,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rafong",
+        "steps": 6550,
+        "actual_events": 1,
+        "detected_events": 0,
+        "missed_events": 1,
+        "false_alarm_episodes": 1,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Rimbi",
+        "steps": 6550,
+        "actual_events": 4,
+        "detected_events": 1,
+        "missed_events": 3,
+        "false_alarm_episodes": 1,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Samej / Rampur",
+        "steps": 6550,
+        "actual_events": 7,
+        "detected_events": 0,
+        "missed_events": 7,
+        "false_alarm_episodes": 0,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Sayanchatti",
+        "steps": 6550,
+        "actual_events": 23,
+        "detected_events": 19,
+        "missed_events": 4,
+        "false_alarm_episodes": 39,
+        "duplicate_detections": 3
+      },
+      {
+        "group": "Tamak / Niti Valley",
+        "steps": 6550,
+        "actual_events": 3,
+        "detected_events": 2,
+        "missed_events": 1,
+        "false_alarm_episodes": 13,
+        "duplicate_detections": 0
+      },
+      {
+        "group": "Thalot",
+        "steps": 6550,
+        "actual_events": 17,
+        "detected_events": 7,
+        "missed_events": 10,
+        "false_alarm_episodes": 13,
+        "duplicate_detections": 2
+      }
+    ]
+  },
+  "cpu_latency_single_ms": 0.917,
+  "cpu_latency_batch26_ms": 2.068
+}
