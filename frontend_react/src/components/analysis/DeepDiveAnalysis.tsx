@@ -6,9 +6,6 @@ export const DeepDiveAnalysis: React.FC = () => {
   const {
     selectedVillageData,
     selectedVillageId,
-    isLoadingVillageDetail,
-    villageDetailError,
-    selectVillage,
     toggleWaterSensor,
     isTelemetryCollapsed,
     setIsTelemetryCollapsed,
@@ -38,9 +35,7 @@ export const DeepDiveAnalysis: React.FC = () => {
             <span>{t('decisionSupportXai')}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="panel-header-badge">
-              {selectedVillageId ? (isLoadingVillageDetail ? 'Loading...' : 'Retry Needed') : t('nationalView')}
-            </span>
+            <span className="panel-header-badge">{t('nationalView')}</span>
             <button
               type="button"
               className="panel-close-right-btn"
@@ -55,41 +50,6 @@ export const DeepDiveAnalysis: React.FC = () => {
         </div>
 
         <div className="panel-body">
-          {selectedVillageId && (isLoadingVillageDetail || villageDetailError) && (
-            <div style={{
-              marginBottom: '12px',
-              padding: '12px',
-              borderRadius: '8px',
-              background: villageDetailError ? 'rgba(239, 68, 68, 0.12)' : 'rgba(56, 189, 248, 0.10)',
-              border: `1px solid ${villageDetailError ? 'rgba(239, 68, 68, 0.35)' : 'rgba(56, 189, 248, 0.35)'}`,
-              fontSize: '0.86rem',
-              lineHeight: 1.45
-            }}>
-              {isLoadingVillageDetail ? (
-                <div>⏳ <b>Loading live hydrology &amp; ML analysis...</b> (first load on free tier may take a few seconds)</div>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <div>⚠️ {villageDetailError}</div>
-                  <button
-                    type="button"
-                    onClick={() => selectVillage(selectedVillageId)}
-                    style={{
-                      alignSelf: 'flex-start',
-                      padding: '6px 12px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      background: '#38bdf8',
-                      color: '#0f172a',
-                      fontWeight: 700,
-                      cursor: 'pointer'
-                    }}
-                  >
-                    ↻ Retry Load
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
           {/* Tactical Dossier Launcher at TOP (National Overview) */}
           <div className="td-launch-btn-container" style={{ margin: '0 0 10px 0', paddingTop: 0, borderTop: 'none' }}>
             <button

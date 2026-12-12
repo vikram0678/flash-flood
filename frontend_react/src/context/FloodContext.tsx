@@ -91,8 +91,6 @@ interface FloodContextType {
   updateVillagesFromTelemetry: (villages: Village[]) => void;
   // Loading State
   isLoadingVillages: boolean;
-  isLoadingVillageDetail: boolean;
-  villageDetailError: string | null;
   // Multi-Language Localization
   language: Language;
   setLanguage: (lang: Language) => void;
@@ -120,8 +118,6 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   });
   const [selectedVillageId, setSelectedVillageId] = useState<string | null>(null);
   const [selectedVillageData, setSelectedVillageData] = useState<VillageDetailResponse | null>(null);
-  const [isLoadingVillageDetail, setIsLoadingVillageDetail] = useState<boolean>(false);
-  const [villageDetailError, setVillageDetailError] = useState<string | null>(null);
   const [role, setRoleState] = useState<RoleMode>("authority");
   const [viewMode, setViewMode] = useState<ViewMode>("2d");
   const [isMethodologyOpen, setMethodologyOpen] = useState<boolean>(false);
@@ -406,16 +402,12 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     if (!villageId) {
       setSelectedVillageId(null);
       setSelectedVillageData(null);
-      setIsLoadingVillageDetail(false);
-      setVillageDetailError(null);
       setIsTelemetryCollapsed(true);
       return;
     }
 
     const isSameVillage = villageId === selectedVillageId;
     setSelectedVillageId(villageId);
-    setIsLoadingVillageDetail(true);
-    setVillageDetailError(null);
 
     // Selecting a village auto-collapses the left panel and opens the right panel
     setIsTelemetryCollapsed(false);
@@ -427,10 +419,7 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
     try {
       const res = await fetch(`/api/villages/${villageId}`);
-      if (!res.ok) {
-        setVillageDetailError(`Server returned ${res.status} while loading telemetry. Please retry.`);
-        return;
-      }
+      if (!res.ok) return;
       const data: VillageDetailResponse = await res.json();
       setSelectedVillageData(data);
 
@@ -445,9 +434,6 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       }
     } catch (err) {
       console.error(`Failed to load details for ${villageId}:`, err);
-      setVillageDetailError("Network or server timeout while loading telemetry. Please retry.");
-    } finally {
-      setIsLoadingVillageDetail(false);
     }
   }, [selectedVillageId]);
 
@@ -534,8 +520,6 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     activeBasin,
     villages,
     allVillages,
-    isLoadingVillageDetail,
-    villageDetailError,
     selectedVillageId,
     selectedVillageData,
     role,
@@ -596,8 +580,6 @@ export const FloodProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     villages,
     allVillages,
     isLoadingVillages,
-    isLoadingVillageDetail,
-    villageDetailError,
     language,
     setLanguage,
     t,

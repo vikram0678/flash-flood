@@ -40,8 +40,6 @@ class MultiBasinManager:
         self.basins_meta: Dict[str, Dict[str, Any]] = {}
         self.basin_villages: Dict[str, List[Dict[str, Any]]] = {}
         self.basin_states: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        self.VILLAGE_CACHE_TTL: float = 300.0  # 5-minute TTL cache per village analysis
-        self._village_analysis_cache: Dict[str, Dict[str, Any]] = {}
         
         self._initialize_basins()
         self._initialize_telemetry_states()
@@ -185,7 +183,7 @@ class MultiBasinManager:
     def get_basin_villages(self, basin_id: str) -> List[Dict[str, Any]]:
         return self.basin_villages.get(basin_id, [])
 
-    def get_village_full_analysis(self, village_id: str, basin_id: Optional[str] = None, use_cache: bool = True) -> Dict[str, Any]:
+    def get_village_full_analysis(self, village_id: str, basin_id: Optional[str] = None) -> Dict[str, Any]:
         """Calculates ML risk, lead time, and action plan for a village in the specified (or discovered) basin."""
         target_basin = basin_id
         if not target_basin:
@@ -200,13 +198,6 @@ class MultiBasinManager:
         
         if not village:
             return {"status": "error", "message": f"Village '{village_id}' not found in basin '{target_basin}'"}
-
-        water_override_state = sensor_health_manager.sensor_overrides.get(village_id, {}).get("water_level", True)
-        cache_key = f"{target_basin}:{village_id}:{water_override_state}"
-        if use_cache and cache_key in self._village_analysis_cache:
-            cached_entry = self._village_analysis_cache[cache_key]
-            if (time.time() - cached_entry["ts"]) < self.VILLAGE_CACHE_TTL:
-                return cached_entry["data"]
 
         # --- LIVE METEOROLOGICAL & HYDROLOGICAL DATA INJECTION ---
         live_telemetry_payload = live_weather_engine.fetch_live_telemetry()
@@ -359,7 +350,7 @@ class MultiBasinManager:
             "weather_condition": w_desc
         }
 
-        result_payload = {
+        return {
             "village": village,
             "basin_id": target_basin,
             "telemetry": state,
@@ -379,8 +370,6 @@ class MultiBasinManager:
             "disaster_logistics": action_data.get("disaster_logistics", {}),
             "timestamp": time.time()
         }
-        self._village_analysis_cache[cache_key] = {"ts": time.time(), "data": result_payload}
-        return result_payload
 
     def get_basin_villages_summary(self, basin_id: str) -> List[Dict[str, Any]]:
         villages = self.basin_villages.get(basin_id, [])
@@ -451,9 +440,6 @@ class MultiBasinManager:
         if target_basin in self.basin_states and village_id in self.basin_states[target_basin]:
             self.basin_states[target_basin][village_id].update(custom_data)
             self.basin_states[target_basin][village_id]["timestamp"] = time.time()
-            for k in list(self._village_analysis_cache.keys()):
-                if f":{village_id}:" in k:
-                    self._village_analysis_cache.pop(k, None)
             return {"status": "success", "basin_id": target_basin, "village_id": village_id, "state": self.basin_states[target_basin][village_id]}
         return {"status": "error", "message": "Village or basin not found"}
 
@@ -503,10 +489,6 @@ class MultiBasinManager:
                         "water_level_m": None, "water_level_rise_rate": None, "tilt_deg": 3.1
                     })
 
-        for vid in target_villages:
-            for k in list(self._village_analysis_cache.keys()):
-                if f":{vid}:" in k:
-                    self._village_analysis_cache.pop(k, None)
         return {"status": "success", "scenario": scenario_name, "basin_id": target_basin, "affected_villages": target_villages}
 
 multi_basin_manager = MultiBasinManager()
