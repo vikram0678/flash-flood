@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "features": [
+    "rain_1h",
+    "rain_3h",
+    "rain_6h",
+    "rain_24h",
+    "forecast_rain_3h",
+    "soil_moisture",
+    "water_level_m",
+    "water_level_rise_rate",
+    "slope_deg",
+    "elevation_m",
+    "distance_to_stream_m",
+    "historical_flood_count",
+    "historical_landslide_count"
+  ],
+  "log1p_features": [
+    "rain_1h",
+    "rain_3h",
+    "rain_6h",
+    "rain_24h",
+    "forecast_rain_3h"
+  ],
+  "transform_spec": {
+    "rain_1h": "log1p_zscore",
+    "rain_3h": "log1p_zscore",
+    "rain_6h": "log1p_zscore",
+    "rain_24h": "log1p_zscore",
+    "forecast_rain_3h": "log1p_zscore",
+    "soil_moisture": "linear_zscore",
+    "water_level_m": "linear_zscore",
+    "water_level_rise_rate": "linear_zscore",
+    "slope_deg": "linear_zscore",
+    "elevation_m": "linear_zscore",
+    "distance_to_stream_m": "linear_zscore",
+    "historical_flood_count": "linear_zscore",
+    "historical_landslide_count": "linear_zscore"
+  },
+  "mean": [
+    0.14280229,
+    0.30130932,
+    0.47071019,
+    1.10241599,
+    0.30135081,
+    81.46861829,
+    1.28045247,
+    1.701e-05,
+    31.34999997,
+    1353.21428571,
+    72.71428571,
+    3.96428571,
+    6.64285714
+  ],
+  "scale": [
+    0.35404907,
+    0.59868984,
+    0.7922334,
+    1.22374548,
+    0.59871477,
+    16.95034303,
+    0.27734836,
+    0.07363206,
+    6.73182716,
+    393.61369361,
+    80.58618153,
+    2.14612846,
+    2.55250977
+  ],
+  "seq_len": 24,
+  "fit_scope": "train_split_only",
+  "legacy_mode": false
+}
