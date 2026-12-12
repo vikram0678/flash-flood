@@ -1,0 +1,85 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node modules
+node_modules/
+frontend_react/node_modules/
+
+# Environment Variables & Cloud Credentials (Keep private)
+.env
+!.env.example
+*.json.key
+vigil-flood-*.json
+*credentials*.json
+*service_account*.json
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+*.log
+
+# Tile and Media Caches
+backend/cache/
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+venv/
+*.egg-info/
+
+# Node / React
+node_modules/
+dist/
+!frontend_react/dist/
+!frontend_react/dist/**
+build/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Data files (large)
+# *.csv
+# *.h5
+# *.pkl
+
+# Personal notes
+zapi.txt
+zlist.md
+
+# SIH Presentations & Docs (private)
+scratch/
+scratch
+universal_reusable_ai_assistant_blueprint.md
+aapda_mitra_ai_implementation_guide.md
+*.draft.md
+*.scratch.md
+kaggle
+
+*.pdf
+*.pptx
+
+
+zq.md
