@@ -134,6 +134,8 @@ export interface BayesianModelAveraging {
 }
 
 export interface RiskAnalysis {
+  flash_flood_risk?: number;
+  landslide_risk?: number;
   risk_level: RiskLevel;
   risk_percentage: number;
   risk_badge: string;
