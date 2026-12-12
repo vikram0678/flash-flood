@@ -34,9 +34,9 @@ export const AapdaMitraBot: React.FC = () => {
   const activeRiskPct = selectedVillageData?.risk_analysis?.risk_percentage ?? 61;
   const activeRiskLevel = selectedVillageData?.risk_analysis?.risk_level || 'HIGH';
   const activeLeadTime = selectedVillageData?.lead_time?.window_display || '27 - 52 min';
-  const activeRain = simulation?.rain ?? (selectedVillageData?.telemetry?.rain_1h || 18.5);
-  const activeSoil = simulation?.soil ?? (selectedVillageData?.telemetry?.soil_moisture || 48.0);
-  const activeWater = simulation?.water ?? (selectedVillageData?.telemetry?.water_level_m || 1.2);
+  const activeRain = simulation?.rain ?? selectedVillageData?.telemetry?.rain_1h ?? 0.0;
+  const activeSoil = simulation?.soil ?? selectedVillageData?.telemetry?.soil_moisture ?? 48.0;
+  const activeWater = simulation?.water ?? selectedVillageData?.telemetry?.water_level_m ?? 1.2;
 
   // Clean, concise greetings based on selected language
   const getInitialGreeting = (lang: LanguageMode) => {
@@ -58,6 +58,15 @@ export const AapdaMitraBot: React.FC = () => {
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
+
+  // Keep welcome greeting synchronized when selected village or language changes
+  useEffect(() => {
+    setMessages(prev =>
+      prev.map(msg =>
+        msg.id === 'welcome-1' ? { ...msg, text: getInitialGreeting(selectedLanguage) } : msg
+      )
+    );
+  }, [activeVillage, activeWard, selectedLanguage]);
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
